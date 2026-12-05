@@ -50,6 +50,15 @@
   :ensure t
   :bind ("C-x g" . magit-status))
 
+;; --- Forge: GitHub issues and pull requests inside Magit ---
+;; In a status buffer, N opens the Forge menu (N f f fetches topics, N l lists
+;; them, N c p creates a pull request). Needs github.user in the git config
+;; and a token for "api.github.com" in auth-source; see the Forge manual,
+;; "Token Creation".
+(use-package forge
+  :ensure t
+  :after magit)
+
 ;; --- Rex: M-x rexel for a shell in a Rex session, M-x rexel-attach to pick
 ;; a running one. Each Rex terminal becomes a Ghostel buffer. Rexel is not on
 ;; MELPA yet, so it comes from its repository.
