@@ -59,6 +59,21 @@
   :ensure t
   :after magit)
 
+;; --- Shipit: pull request review (inline comments, approvals, CI checks) ---
+;; M-x shipit in a repository with a GitHub remote; M-x shipit-doctor checks
+;; the token. Not on MELPA, so it comes from its repository.
+(use-package shipit
+  :vc (:url "https://github.com/Daskeladden/shipit"
+       :lisp-dir "lisp"
+       :rev :newest)
+  :after magit
+  :config
+  ;; Shipit looks up host "github.com"; reuse Forge's "api.github.com" entry
+  ;; so there is one token in one place.
+  (setq shipit-github-token
+        (auth-source-pick-first-password :host "api.github.com"))
+  (shipit-init))
+
 ;; --- Rex: M-x rexel for a shell in a Rex session, M-x rexel-attach to pick
 ;; a running one. Each Rex terminal becomes a Ghostel buffer. Rexel is not on
 ;; MELPA yet, so it comes from its repository.
