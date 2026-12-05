@@ -42,6 +42,12 @@
 (when (require 'magit nil 'noerror)
   (global-set-key (kbd "C-x g") 'magit-status))
 
+;; --- Forge: GitHub issues and pull requests in Magit (only if installed) ---
+;; N in a status buffer opens the Forge menu. Needs github.user in the git
+;; config and a token for "api.github.com" in ~/.authinfo.
+(with-eval-after-load 'magit
+  (require 'forge nil 'noerror))
+
 ;; --- Indentation Function ---
 (defun my-setup-indent (n)
   (setq-local c-basic-offset n)
